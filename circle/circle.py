@@ -2,7 +2,7 @@ import cv2 as cv
 import numpy as np
 
 
-cap = cv.VideoCapture("/home/pc/Documents/computer vision/circle/rgb_ball_720.mp4")
+cap = cv.VideoCapture("/home/pc/Documents/computer vision/circle/InShot_20261208_114226098 (1).mp4")
 
 w = int(cap.get(cv.CAP_PROP_FRAME_WIDTH))
 h = int(cap.get(cv.CAP_PROP_FRAME_HEIGHT))
