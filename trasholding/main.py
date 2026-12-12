@@ -2,26 +2,61 @@ import cv2 as cv
 import numpy as np
 import matplotlib.pyplot as plt
 
-
-#make img & mask
 for i in range(50):
-    mask=np.zeros((256,256),dtype=np.uint8)
+    mask = np.zeros((256, 256), dtype=np.uint8)
 
-    x,y=np.random.randint(40,210,2)
-    cv.circle(mask,(x,y),25,255,-1)
+    if i >= 40:
+        cv.circle(mask, (90, 128), 30, 255, -1)
+        cv.rectangle(mask, (118, 108), (185, 148), 255, -1)
 
-    x,y=np.random.randint(20,150,2)
-    cv.rectangle(mask,(x,y),(x+60,y+50),255,-1)
+    else:
+        x, y = np.random.randint(40, 210, 2)
+        cv.circle(mask, (x, y), 25, 255, -1)
 
-    img=np.where(mask==255,200,40).astype(np.uint8)
+        x, y = np.random.randint(20, 150, 2)
+        cv.rectangle(mask, (x, y), (x+60, y+50), 255, -1)
 
-    noise=np.random.normal(0,10,(256,256))
-    img=np.clip(img+noise,0,255).astype(np.uint8)
+    if i % 2 == 0:
+        object_value = 200
+    else:
+        object_value = 50
 
-    cv.imwrite(f"/home/pc/Documents/computer vision/trasholding/data/img/img_{i+1}.png",img)
-    cv.imwrite(f"/home/pc/Documents/computer vision/trasholding/data/mask/mask_{i+1}.png",mask)
+    background_value = 120
 
-print("Dataset Created!")
+    image = np.where(
+        mask == 255,
+        object_value,
+        background_value
+    ).astype(np.float32)
+
+    if 10 <= i < 20 or i >= 30:
+
+        gradient = np.tile(
+            np.linspace(-30, 30, 256),
+            (256, 1)
+        )
+
+        image += gradient
+
+    if 20 <= i < 50:
+
+        shadow = np.zeros((256, 256), dtype=np.float32)
+
+        cv.circle(shadow, (130, 120), 50, 50, -1)
+
+        shadow = cv.GaussianBlur(shadow, (51, 51), 0)
+
+        image -= shadow
+
+    noise = np.random.normal(0, 8, (256, 256))
+    image += noise
+
+    image = np.clip(image, 0, 255).astype(np.uint8)
+
+    cv.imwrite(f"/home/pc/Documents/computer vision/trasholding/data/img/img_{i+1}.png", image)
+    cv.imwrite(f"/home/pc/Documents/computer vision/trasholding/data/mask/mask_{i+1}.png", mask)
+
+print("Dataset created!")
 
 
 #loading img & mask
@@ -57,14 +92,76 @@ print("Standard Deviation :" , np.std(imgs[0]))
 
 plt.figure(figsize=(10,4))
 plt.subplot(1,2,1)
-plt.imshow(imgs[0],cmap="gray")
+plt.imshow(imgs[1],cmap="gray")
 plt.title("Original Img")
 plt.axis("off")
 
 plt.subplot(1,2,2)
-plt.imshow(masks[0],cmap="gray")
+plt.imshow(masks[1],cmap="gray")
 plt.title("Ground Truth Mask")
 plt.axis("off")
 
-plt.savefig("/home/pc/Documents/computer vision/trasholding/plot.png")
+plt.savefig("/home/pc/Documents/computer vision/trasholding/plot/plot.png")
 plt.show()
+
+blur_img=[
+    cv.GaussianBlur(img,(5,5),0)
+    for img in imgs    
+]
+
+val_img=[]
+val_mask=[]
+test_img=[]
+test_mask=[]
+for i in range(5):
+    start=i*10
+    val_img.extend(blur_img[start:start+6])
+    val_mask.extend(masks[start:start+6])
+
+    test_img.extend(blur_img[start+6:start+10])
+    test_mask.extend(masks[start+6:start+10])
+
+print(len(val_img),len(val_mask))
+print(len(test_img),len(test_mask))
+
+
+plt.figure(figsize=(10,4))
+plt.subplot(1,2,1)
+plt.imshow(blur_img[1],cmap="gray")
+plt.title("Original Img")
+plt.axis("off")
+
+plt.subplot(1,2,2)
+plt.imshow(masks[1],cmap="gray")
+plt.title("Ground Truth Mask")
+plt.axis("off")
+
+plt.savefig("/home/pc/Documents/computer vision/trasholding/plot/plot1.png")
+plt.show()
+
+for i in range(30):
+    img=val_img[i]
+    mask=val_mask[i]
+
+    ret,thresh=cv.threshold(
+        img,65,255,cv.THRESH_BINARY
+    )
+
+    plt.figure(figsize=(12,4))
+    plt.subplot(1,3,1)
+    plt.imshow(img,cmap="gray")
+    plt.title("Original Img")
+    
+    plt.subplot(1,3,2)
+    plt.imshow(thresh,cmap="gray")
+    plt.title("Treshold Output")
+
+    plt.subplot(1,3,3)
+    plt.imshow(mask,cmap="gray")
+    plt.title("Ground Truth")
+
+    plt.savefig(f"/home/pc/Documents/computer vision/trasholding/plot/tresh_binery{i}.png")
+    plt.show()
+    plt.close()
+
+        
