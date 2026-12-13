@@ -1,8 +1,20 @@
 import cv2 as cv
 import numpy as np
+import matplotlib.pyplot as plt
 
-def piplineA(img):
+def piplineA(img,savepath="/home/pc/Documents/computer vision/trasholding/plot/plot_hist.png"):
     threshold,mask=cv.threshold(img,0,255,cv.THRESH_BINARY + cv.THRESH_OTSU)
+
+    hist=cv.calcHist([img],[0],None,[256],[0,256])
+    plt.figure(figsize=(8,4))
+    plt.plot(hist)
+    plt.axvline(threshold,color="red",linestyle="--",label=f"Otsu Thershold = {threshold}")
+    plt.title("Img Histogram")
+    plt.xlabel("Pixel Intensity")
+    plt.ylabel("Num op pixle")
+    plt.savefig(savepath)
+    plt.show()
+
 
     kernel=cv.getStructuringElement(cv.MORPH_ELLIPSE,(3,3))
     mask=cv.morphologyEx(mask,cv.MORPH_OPEN,kernel)

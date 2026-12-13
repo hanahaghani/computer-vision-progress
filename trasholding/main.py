@@ -150,7 +150,7 @@ for index, (img, mask) in enumerate(zip(val_img, val_mask)):
 
     iou = calculate_iou(thresh, mask)
 
-    print(f"Image {original_index + 1} ")
+    print(f"Image {original_index + 1} | IOU : {iou}")
 
     plt.figure(figsize=(12, 4))
 
@@ -169,6 +169,7 @@ for index, (img, mask) in enumerate(zip(val_img, val_mask)):
     plt.savefig(f"/home/pc/Documents/computer vision/trasholding/plot/piplineA/tresh_binery{original_index + 1}.png")
     plt.close()
 
+
 print("pipline B :")
 
 for index, (img, mask) in enumerate(zip(val_img, val_mask)):
@@ -179,7 +180,7 @@ for index, (img, mask) in enumerate(zip(val_img, val_mask)):
 
     iou = calculate_iou(thresh, mask)
 
-    print(f"Image {original_index + 1} ")
+    print(f"Image {original_index + 1} | IOU : {iou}")
 
     plt.figure(figsize=(12, 4))
 
