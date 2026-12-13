@@ -1,0 +1,48 @@
+import cv2 as cv
+import numpy as np
+
+def piplineA(img):
+    threshold,mask=cv.threshold(img,0,255,cv.THRESH_BINARY + cv.THRESH_OTSU)
+
+    kernel=cv.getStructuringElement(cv.MORPH_ELLIPSE,(3,3))
+    mask=cv.morphologyEx(mask,cv.MORPH_OPEN,kernel)
+
+    return mask
+
+
+def piplineB(img):
+    mask=cv.adaptiveThreshold(
+        img,255,
+        cv.ADAPTIVE_THRESH_GAUSSIAN_C,cv.THRESH_BINARY_INV,21,5
+    )
+    kernel=cv.getStructuringElement(cv.MORPH_ELLIPSE,(3,3))
+    mask=cv.morphologyEx(mask,cv.MORPH_ERODE,kernel)
+    contour,hierarchy=cv.findContours(mask,cv.RETR_EXTERNAL,cv.CHAIN_APPROX_SIMPLE)
+    mask=np.zeros_like(mask)
+    cv.drawContours(mask,contour,-1,255,thickness=cv.FILLED)
+    return mask
+
+def piplineC(img,polarity="bright"):
+    if polarity=="bright":
+        threshold_type=cv.THRESH_BINARY
+    elif polarity=="dark":
+        threshold_type=cv.THRESH_BINARY_INV
+    else:
+        raise ValueError("polarity must be 'bright' or 'dark'")
+    threshold,mask=cv.threshold(img,120,255,threshold_type)
+    return mask
+    
+
+
+def calculate_iou(output,ground_truth):
+    intersection=np.logical_and(
+        output == 255,
+        ground_truth == 255
+    ).sum()
+    union=np.logical_or(
+        output == 255,
+        ground_truth == 255
+    ).sum()
+    if union ==0:
+        return 1.0
+    return intersection / union 

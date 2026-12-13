@@ -1,6 +1,7 @@
 import cv2 as cv
 import numpy as np
 import matplotlib.pyplot as plt
+from utils import piplineA,piplineB,piplineC,calculate_iou
 
 for i in range(50):
     mask = np.zeros((256, 256), dtype=np.uint8)
@@ -24,16 +25,13 @@ for i in range(50):
     background_value = 120
 
     image = np.where(
-        mask == 255,
-        object_value,
-        background_value
+        mask == 255,object_value,background_value
     ).astype(np.float32)
 
     if 10 <= i < 20 or i >= 30:
 
         gradient = np.tile(
-            np.linspace(-30, 30, 256),
-            (256, 1)
+            np.linspace(-30, 30, 256),(256, 1)
         )
 
         image += gradient
@@ -139,13 +137,43 @@ plt.axis("off")
 plt.savefig("/home/pc/Documents/computer vision/trasholding/plot/plot1.png")
 plt.show()
 
+print("pipline A :")
 for i in range(30):
     img=val_img[i]
     mask=val_mask[i]
 
-    ret,thresh=cv.threshold(
-        img,65,255,cv.THRESH_BINARY
-    )
+    thresh=piplineA(img)
+    iou=calculate_iou(thresh,mask)
+    print(f"iou {i}:" ,iou)
+    
+    plt.figure(figsize=(12,4))
+    plt.subplot(1,3,1)
+    plt.imshow(img,cmap="gray")
+    plt.title("Original Img")
+    
+    plt.subplot(1,3,2)
+    plt.imshow(thresh,cmap="gray")
+    plt.title("Threshold Output")
+
+    plt.subplot(1,3,3)
+    plt.imshow(mask,cmap="gray")
+    plt.title("Ground Truth")
+
+    plt.savefig(f"/home/pc/Documents/computer vision/trasholding/plot/piplineA/tresh_binery{i}.png")
+    plt.show()
+    plt.close()
+
+print("pipline B :")
+
+for i in range(30):
+    img=val_img[i]
+    mask=val_mask[i]
+
+    thresh=piplineB(img)
+
+    
+    iou=calculate_iou(thresh,mask)
+    print(f"iou{i}:" ,iou)
 
     plt.figure(figsize=(12,4))
     plt.subplot(1,3,1)
@@ -154,13 +182,41 @@ for i in range(30):
     
     plt.subplot(1,3,2)
     plt.imshow(thresh,cmap="gray")
-    plt.title("Treshold Output")
+    plt.title("Threshold Output")
 
     plt.subplot(1,3,3)
     plt.imshow(mask,cmap="gray")
     plt.title("Ground Truth")
 
-    plt.savefig(f"/home/pc/Documents/computer vision/trasholding/plot/tresh_binery{i}.png")
+    plt.savefig(f"/home/pc/Documents/computer vision/trasholding/plot/piplineB/tresh_binery{i}.png")
+    plt.show()
+    plt.close()
+
+print("pipline C:")
+
+for i in range(30):
+    img=val_img[i]
+    mask=val_mask[i]
+
+    thresh=piplineC(img)
+
+    iou=calculate_iou(thresh,mask)
+    print(f"iou{i}:" ,iou)
+
+    plt.figure(figsize=(12,4))
+    plt.subplot(1,3,1)
+    plt.imshow(img,cmap="gray")
+    plt.title("Original Img")
+    
+    plt.subplot(1,3,2)
+    plt.imshow(thresh,cmap="gray")
+    plt.title("Threshold Output")
+
+    plt.subplot(1,3,3)
+    plt.imshow(mask,cmap="gray")
+    plt.title("Ground Truth")
+
+    plt.savefig(f"/home/pc/Documents/computer vision/trasholding/plot/piplineC/tresh_binery{i}.png")
     plt.show()
     plt.close()
 
