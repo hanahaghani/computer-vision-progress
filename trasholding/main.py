@@ -107,21 +107,24 @@ blur_img=[
     for img in imgs    
 ]
 
-val_img=[]
-val_mask=[]
-test_img=[]
-test_mask=[]
+val_img = []
+val_mask = []
+val_indices = []
+test_img = []
+test_mask = []
 for i in range(5):
-    start=i*10
+    start = i * 10
+
     val_img.extend(blur_img[start:start+6])
     val_mask.extend(masks[start:start+6])
+    val_indices.extend(range(start, start+6))
 
     test_img.extend(blur_img[start+6:start+10])
     test_mask.extend(masks[start+6:start+10])
+    test_indices = range(start+6, start+10)
 
-print(len(val_img),len(val_mask))
-print(len(test_img),len(test_mask))
-
+print(len(val_img), len(val_mask), len(val_indices))
+print(val_indices)
 
 plt.figure(figsize=(10,4))
 plt.subplot(1,2,1)
@@ -138,89 +141,94 @@ plt.savefig("/home/pc/Documents/computer vision/trasholding/plot/plot1.png")
 plt.show()
 
 print("pipline A :")
-for i in range(30):
-    img=val_img[i]
-    mask=val_mask[i]
 
-    thresh=piplineA(img)
-    iou=calculate_iou(thresh,mask)
-    print(f"iou {i}:" ,iou)
-    
-    plt.figure(figsize=(12,4))
-    plt.subplot(1,3,1)
-    plt.imshow(img,cmap="gray")
-    plt.title("Original Img")
-    
-    plt.subplot(1,3,2)
-    plt.imshow(thresh,cmap="gray")
-    plt.title("Threshold Output")
+for index, (img, mask) in enumerate(zip(val_img, val_mask)):
 
-    plt.subplot(1,3,3)
-    plt.imshow(mask,cmap="gray")
+    original_index = val_indices[index]
+
+    thresh = piplineA(img)
+
+    iou = calculate_iou(thresh, mask)
+
+    print(f"Image {original_index + 1} ")
+
+    plt.figure(figsize=(12, 4))
+
+    plt.subplot(1, 3, 1)
+    plt.imshow(img, cmap="gray")
+    plt.title("Original Image")
+
+    plt.subplot(1, 3, 2)
+    plt.imshow(thresh, cmap="gray")
+    plt.title(f"Pipeline A ")
+
+    plt.subplot(1, 3, 3)
+    plt.imshow(mask, cmap="gray")
     plt.title("Ground Truth")
 
-    plt.savefig(f"/home/pc/Documents/computer vision/trasholding/plot/piplineA/tresh_binery{i+1}.png")
-    plt.show()
+    plt.savefig(f"/home/pc/Documents/computer vision/trasholding/plot/piplineA/tresh_binery{original_index + 1}.png")
     plt.close()
 
 print("pipline B :")
 
-for i in range(30):
-    img=val_img[i]
-    mask=val_mask[i]
+for index, (img, mask) in enumerate(zip(val_img, val_mask)):
 
-    thresh=piplineB(img)
+    original_index = val_indices[index]
 
-    
-    iou=calculate_iou(thresh,mask)
-    print(f"iou{i}:" ,iou)
+    thresh = piplineB(img)
 
-    plt.figure(figsize=(12,4))
-    plt.subplot(1,3,1)
-    plt.imshow(img,cmap="gray")
-    plt.title("Original Img")
-    
-    plt.subplot(1,3,2)
-    plt.imshow(thresh,cmap="gray")
-    plt.title("Threshold Output")
+    iou = calculate_iou(thresh, mask)
 
-    plt.subplot(1,3,3)
-    plt.imshow(mask,cmap="gray")
+    print(f"Image {original_index + 1} ")
+
+    plt.figure(figsize=(12, 4))
+
+    plt.subplot(1, 3, 1)
+    plt.imshow(img, cmap="gray")
+    plt.title("Original Image")
+
+    plt.subplot(1, 3, 2)
+    plt.imshow(thresh, cmap="gray")
+    plt.title(f"Pipeline B ")
+
+    plt.subplot(1, 3, 3)
+    plt.imshow(mask, cmap="gray")
     plt.title("Ground Truth")
 
-    plt.savefig(f"/home/pc/Documents/computer vision/trasholding/plot/piplineB/tresh_binery{i+1}.png")
-    plt.show()
+    plt.savefig(f"/home/pc/Documents/computer vision/trasholding/plot/piplineB/tresh_binery{original_index + 1}.png")
     plt.close()
 
-print("pipline C:")
 
-for i in range(30):
-    img=val_img[i]
-    mask=val_mask[i]
+print("Pipeline C:")
 
-    
-    polarity=get_polarity(img)
+for index, (img, mask) in enumerate(zip(val_img, val_mask)):
 
-    thresh=piplineC(img,polarity=polarity)
+    original_index = val_indices[index]
 
-    iou=calculate_iou(thresh,mask)
-    print(f"iou{i}:" ,iou)
+    polarity = get_polarity(original_index)
 
-    plt.figure(figsize=(12,4))
-    plt.subplot(1,3,1)
-    plt.imshow(img,cmap="gray")
-    plt.title("Original Img")
-    
-    plt.subplot(1,3,2)
-    plt.imshow(thresh,cmap="gray")
-    plt.title("Threshold Output")
+    thresh = piplineC(img, polarity)
 
-    plt.subplot(1,3,3)
-    plt.imshow(mask,cmap="gray")
+    iou = calculate_iou(thresh, mask)
+
+    print(
+        f"Image {original_index + 1} | "
+        f"Polarity: {polarity} | IoU: {iou:.4f}"
+    )
+
+    plt.figure(figsize=(12, 4))
+
+    plt.subplot(1, 3, 1)
+    plt.imshow(img, cmap="gray")
+    plt.title("Original Image")
+
+    plt.subplot(1, 3, 2)
+    plt.imshow(thresh, cmap="gray")
+    plt.title(f"Pipeline C - {polarity}")
+
+    plt.subplot(1, 3, 3)
+    plt.imshow(mask, cmap="gray")
     plt.title("Ground Truth")
 
-    plt.savefig(f"/home/pc/Documents/computer vision/trasholding/plot/piplineC/tresh_binery{i+1}.png")
-    plt.show()
+    plt.savefig(f"/home/pc/Documents/computer vision/trasholding/plot/piplineC/tresh_binery{original_index + 1}.png")
     plt.close()
-
-        
