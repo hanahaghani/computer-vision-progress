@@ -1,7 +1,7 @@
 import cv2 as cv
 import numpy as np
 import matplotlib.pyplot as plt
-from utils import piplineA,piplineB,piplineC,calculate_iou
+from utils import piplineA,piplineB,piplineC,calculate_iou,get_polarity
 
 for i in range(50):
     mask = np.zeros((256, 256), dtype=np.uint8)
@@ -159,7 +159,7 @@ for i in range(30):
     plt.imshow(mask,cmap="gray")
     plt.title("Ground Truth")
 
-    plt.savefig(f"/home/pc/Documents/computer vision/trasholding/plot/piplineA/tresh_binery{i}.png")
+    plt.savefig(f"/home/pc/Documents/computer vision/trasholding/plot/piplineA/tresh_binery{i+1}.png")
     plt.show()
     plt.close()
 
@@ -188,7 +188,7 @@ for i in range(30):
     plt.imshow(mask,cmap="gray")
     plt.title("Ground Truth")
 
-    plt.savefig(f"/home/pc/Documents/computer vision/trasholding/plot/piplineB/tresh_binery{i}.png")
+    plt.savefig(f"/home/pc/Documents/computer vision/trasholding/plot/piplineB/tresh_binery{i+1}.png")
     plt.show()
     plt.close()
 
@@ -198,7 +198,10 @@ for i in range(30):
     img=val_img[i]
     mask=val_mask[i]
 
-    thresh=piplineC(img)
+    
+    polarity=get_polarity(img)
+
+    thresh=piplineC(img,polarity=polarity)
 
     iou=calculate_iou(thresh,mask)
     print(f"iou{i}:" ,iou)
@@ -216,7 +219,7 @@ for i in range(30):
     plt.imshow(mask,cmap="gray")
     plt.title("Ground Truth")
 
-    plt.savefig(f"/home/pc/Documents/computer vision/trasholding/plot/piplineC/tresh_binery{i}.png")
+    plt.savefig(f"/home/pc/Documents/computer vision/trasholding/plot/piplineC/tresh_binery{i+1}.png")
     plt.show()
     plt.close()
 

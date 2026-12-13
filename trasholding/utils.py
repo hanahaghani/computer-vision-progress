@@ -22,17 +22,21 @@ def piplineB(img):
     cv.drawContours(mask,contour,-1,255,thickness=cv.FILLED)
     return mask
 
-def piplineC(img,polarity="bright"):
+def piplineC(img,polarity):
     if polarity=="bright":
         threshold_type=cv.THRESH_BINARY
     elif polarity=="dark":
         threshold_type=cv.THRESH_BINARY_INV
     else:
         raise ValueError("polarity must be 'bright' or 'dark'")
-    threshold,mask=cv.threshold(img,120,255,threshold_type)
+    _,mask=cv.threshold(img,120,255,threshold_type)
     return mask
     
-
+def get_polarity(index):
+    if index% 2 == 0:
+        return "bright"
+    else:
+        return "dark"
 
 def calculate_iou(output,ground_truth):
     intersection=np.logical_and(
