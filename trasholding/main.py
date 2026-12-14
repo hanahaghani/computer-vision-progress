@@ -3,6 +3,7 @@ import numpy as np
 import matplotlib.pyplot as plt
 from utils import piplineA,piplineB,piplineC,calculate_iou,get_polarity
 
+rng=np.random.default_rng(42)
 for i in range(50):
     mask = np.zeros((256, 256), dtype=np.uint8)
 
@@ -11,10 +12,10 @@ for i in range(50):
         cv.rectangle(mask, (118, 108), (185, 148), 255, -1)
 
     else:
-        x, y = np.random.randint(40, 210, 2)
+        x, y = rng.integers(40, 210, 2)
         cv.circle(mask, (x, y), 25, 255, -1)
 
-        x, y = np.random.randint(20, 150, 2)
+        x, y = rng.integers(20, 150, 2)
         cv.rectangle(mask, (x, y), (x+60, y+50), 255, -1)
 
     if i % 2 == 0:
@@ -46,7 +47,7 @@ for i in range(50):
 
         image -= shadow
 
-    noise = np.random.normal(0, 8, (256, 256))
+    noise = rng.normal(0, 8, (256, 256))
     image += noise
 
     image = np.clip(image, 0, 255).astype(np.uint8)
