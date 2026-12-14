@@ -1,7 +1,7 @@
 import cv2 as cv
 import numpy as np
 import matplotlib.pyplot as plt
-from utils import piplineA,piplineB,piplineC,calculate_iou,get_polarity
+from utils import piplineA,piplineB,piplineC,calculate_iou,get_polarity,connected_componenet
 
 rng=np.random.default_rng(42)
 for i in range(50):
@@ -152,7 +152,19 @@ for index, (img, mask) in enumerate(zip(val_img, val_mask)):
 
     iou = calculate_iou(thresh, mask)
     iouA.append(iou)
-        
+
+    num_labels,labels,stats,centroids=connected_componenet(thresh)
+    print("Number of components:",num_labels-1)
+
+    print(labels)
+
+    plt.imshow(labels,cmap="nipy_spectral")
+    plt.savefig(f"/home/pc/Documents/computer vision/trasholding/plot/piplineA/component/componentA_plot{original_index+1}.png")
+    plt.show()
+
+    print(stats)
+  
+    print(centroids)       
 
     print(
         f"Image {original_index + 1} | "
@@ -175,7 +187,6 @@ for index, (img, mask) in enumerate(zip(val_img, val_mask)):
     plt.savefig(f"/home/pc/Documents/computer vision/trasholding/plot/piplineA/tresh_binery{original_index + 1}.png")
     plt.close()
 
-
 print("pipline B :")
 iouB=[]
 for index, (img, mask) in enumerate(zip(val_img, val_mask)):
@@ -187,7 +198,19 @@ for index, (img, mask) in enumerate(zip(val_img, val_mask)):
 
     iou = calculate_iou(thresh, mask)
     iouB.append(iou)
-        
+
+    num_labels,labels,stats,centroids=connected_componenet(thresh)
+    print("Number of components:",num_labels-1)
+
+    print(labels)
+
+    plt.imshow(labels,cmap="nipy_spectral")
+    plt.savefig(f"/home/pc/Documents/computer vision/trasholding/plot/piplineB/component/componentB_plot{original_index+1}.png")
+    plt.show()
+
+    print(stats)
+
+    print(centroids)
 
     print(
         f"Image {original_index + 1} | "
@@ -210,7 +233,6 @@ for index, (img, mask) in enumerate(zip(val_img, val_mask)):
     plt.savefig(f"/home/pc/Documents/computer vision/trasholding/plot/piplineB/tresh_binery{original_index + 1}.png")
     plt.close()
 
-
 print("Pipeline C:")
 iouC=[]
 for index, (img, mask) in enumerate(zip(val_img, val_mask)):
@@ -223,9 +245,23 @@ for index, (img, mask) in enumerate(zip(val_img, val_mask)):
 
     iou = calculate_iou(thresh, mask)
     iouC.append(iou)
+
+    num_labels,labels,stats,centroids=connected_componenet(thresh)
+    print("Number of components:",num_labels-1)
+
+    print(labels)
+
+    plt.imshow(labels,cmap="nipy_spectral")
+    plt.savefig(f"/home/pc/Documents/computer vision/trasholding/plot/piplineC/component/componentC_plot{original_index+1}.png")
+    plt.show()
+
+    print(stats)
+
+    print(centroids)
+
     print(
         f"Image {original_index + 1} | "
-        f"Polarity: {polarity} | IoU: {iou:.4f}"
+        f"Polarity: {polarity} "
     )
 
     plt.figure(figsize=(12, 4))
@@ -252,3 +288,15 @@ mean_C = np.mean(iouC)
 print("Pipeline A:", mean_A)
 print("Pipeline B:", mean_B)
 print("Pipeline C:", mean_C)
+
+piplines=["piplineA","piplineB","piplineC"]
+mean_ious=[mean_A,mean_B,mean_C]
+plt.figure(figsize=(8,5))
+plt.bar(piplines,mean_ious,color="red")
+plt.ylabel("Mean IOU")
+plt.title("Mean IOU Comparison")
+plt.ylim(0,0.6)
+plt.savefig("/home/pc/Documents/computer vision/trasholding/plot/iou_comparison_plot.png")
+plt.show()
+
+

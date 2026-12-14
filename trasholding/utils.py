@@ -80,3 +80,8 @@ def calculate_iou(output,ground_truth):
     if union ==0:
         return 1.0
     return intersection / union 
+
+
+def connected_componenet(mask):
+    num_labels,labels,stats,centroids=cv.connectedComponentsWithStats(mask,connectivity=8)
+    return num_labels,labels,stats,centroids
