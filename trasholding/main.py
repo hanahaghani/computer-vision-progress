@@ -142,7 +142,7 @@ plt.savefig("/home/pc/Documents/computer vision/trasholding/plot/plot1.png")
 plt.show()
 
 print("pipline A :")
-
+iouA=[]
 for index, (img, mask) in enumerate(zip(val_img, val_mask)):
 
     original_index = val_indices[index]
@@ -151,10 +151,12 @@ for index, (img, mask) in enumerate(zip(val_img, val_mask)):
     thresh = piplineA(img, polarity)
 
     iou = calculate_iou(thresh, mask)
+    iouA.append(iou)
+        
 
     print(
         f"Image {original_index + 1} | "
-        f"Polarity: {polarity} | IoU: {iou:.4f}"
+        f"Polarity: {polarity}"
     )
     plt.figure(figsize=(12, 4))
 
@@ -175,7 +177,7 @@ for index, (img, mask) in enumerate(zip(val_img, val_mask)):
 
 
 print("pipline B :")
-
+iouB=[]
 for index, (img, mask) in enumerate(zip(val_img, val_mask)):
     original_index = val_indices[index]
 
@@ -184,10 +186,12 @@ for index, (img, mask) in enumerate(zip(val_img, val_mask)):
     thresh = piplineB(img, polarity)
 
     iou = calculate_iou(thresh, mask)
+    iouB.append(iou)
+        
 
     print(
         f"Image {original_index + 1} | "
-        f"Polarity: {polarity} | IoU: {iou:.4f}"
+        f"Polarity: {polarity} "
     )
     plt.figure(figsize=(12, 4))
 
@@ -208,7 +212,7 @@ for index, (img, mask) in enumerate(zip(val_img, val_mask)):
 
 
 print("Pipeline C:")
-
+iouC=[]
 for index, (img, mask) in enumerate(zip(val_img, val_mask)):
 
     original_index = val_indices[index]
@@ -218,7 +222,7 @@ for index, (img, mask) in enumerate(zip(val_img, val_mask)):
     thresh = piplineC(img, polarity)
 
     iou = calculate_iou(thresh, mask)
-
+    iouC.append(iou)
     print(
         f"Image {original_index + 1} | "
         f"Polarity: {polarity} | IoU: {iou:.4f}"
@@ -240,3 +244,11 @@ for index, (img, mask) in enumerate(zip(val_img, val_mask)):
 
     plt.savefig(f"/home/pc/Documents/computer vision/trasholding/plot/piplineC/tresh_binery{original_index + 1}.png")
     plt.close()
+
+mean_A = np.mean(iouA)
+mean_B = np.mean(iouB)
+mean_C = np.mean(iouC)
+
+print("Pipeline A:", mean_A)
+print("Pipeline B:", mean_B)
+print("Pipeline C:", mean_C)
