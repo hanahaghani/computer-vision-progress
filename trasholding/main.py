@@ -177,15 +177,18 @@ for index, (img, mask) in enumerate(zip(val_img, val_mask)):
 print("pipline B :")
 
 for index, (img, mask) in enumerate(zip(val_img, val_mask)):
-
     original_index = val_indices[index]
 
-    thresh = piplineB(img)
+    polarity = get_polarity(original_index)
+
+    thresh = piplineB(img, polarity)
 
     iou = calculate_iou(thresh, mask)
 
-    print(f"Image {original_index + 1} | IOU : {iou}")
-
+    print(
+        f"Image {original_index + 1} | "
+        f"Polarity: {polarity} | IoU: {iou:.4f}"
+    )
     plt.figure(figsize=(12, 4))
 
     plt.subplot(1, 3, 1)
