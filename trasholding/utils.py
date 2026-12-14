@@ -40,11 +40,11 @@ def piplineB(img,polarity):
         img,255,
         cv.ADAPTIVE_THRESH_GAUSSIAN_C,threshold_type,21,5
     )
-    kernel=cv.getStructuringElement(cv.MORPH_ELLIPSE,(3,3))
-    mask=cv.morphologyEx(mask,cv.MORPH_ERODE,kernel)
+    kernel=cv.getStructuringElement(cv.MORPH_RECT,(3,3))
+    mask=cv.morphologyEx(mask,cv.MORPH_OPEN,kernel)
     contour,hierarchy=cv.findContours(mask,cv.RETR_EXTERNAL,cv.CHAIN_APPROX_SIMPLE)
-    mask=np.zeros_like(mask)
-    cv.drawContours(mask,contour,-1,255,thickness=cv.FILLED)
+    #mask=np.zeros_like(mask)
+    #cv.drawContours(mask,contour,-1,255,thickness=cv.FILLED)
     return mask
 
 def piplineC(img,polarity):
