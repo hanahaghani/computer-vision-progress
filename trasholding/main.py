@@ -101,7 +101,7 @@ plt.title("Ground Truth Mask")
 plt.axis("off")
 
 plt.savefig("/home/pc/Documents/computer vision/trasholding/plot/plot.png")
-plt.show()
+plt.close()
 
 blur_img=[
     cv.GaussianBlur(img,(5,5),0)
@@ -139,7 +139,7 @@ plt.title("Ground Truth Mask")
 plt.axis("off")
 
 plt.savefig("/home/pc/Documents/computer vision/trasholding/plot/plot1.png")
-plt.show()
+plt.close()
 
 print("pipline A :")
 iouA=[]
@@ -158,7 +158,6 @@ for index, (img, mask) in enumerate(zip(val_img, val_mask)):
 
     plt.imshow(labels,cmap="nipy_spectral")
     plt.savefig(f"/home/pc/Documents/computer vision/trasholding/plot/piplineA/component/componentA_plot{original_index+1}.png")
-    plt.show()
     plt.close()
 
     print(
@@ -199,7 +198,6 @@ for index, (img, mask) in enumerate(zip(val_img, val_mask)):
 
     plt.imshow(labels,cmap="nipy_spectral")
     plt.savefig(f"/home/pc/Documents/computer vision/trasholding/plot/piplineB/component/componentB_plot{original_index+1}.png")
-    plt.show()
     plt.close()
 
     print(
@@ -241,7 +239,6 @@ for index, (img, mask) in enumerate(zip(val_img, val_mask)):
 
     plt.imshow(labels,cmap="nipy_spectral")
     plt.savefig(f"/home/pc/Documents/computer vision/trasholding/plot/piplineC/component/componentC_plot{original_index+1}.png")
-    plt.show()
     plt.close()
 
     print(
@@ -282,7 +279,6 @@ plt.ylabel("Mean IOU")
 plt.title("Mean IOU Comparison")
 plt.ylim(0,0.6)
 plt.savefig("/home/pc/Documents/computer vision/trasholding/plot/iou_comparison_plot.png")
-plt.show()
 plt.close()
 
 
