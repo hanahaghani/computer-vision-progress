@@ -156,7 +156,6 @@ for index, (img, mask) in enumerate(zip(val_img, val_mask)):
         f"Image {original_index + 1} | "
         f"Polarity: {polarity} | IoU: {iou:.4f}"
     )
-    
     plt.figure(figsize=(12, 4))
 
     plt.subplot(1, 3, 1)
@@ -190,43 +189,6 @@ for index, (img, mask) in enumerate(zip(val_img, val_mask)):
         f"Image {original_index + 1} | "
         f"Polarity: {polarity} | IoU: {iou:.4f}"
     )
-
-
-
-    if polarity=="bright":
-            kernel=cv.getStructuringElement(cv.MORPH_RECT,(5,5))
-    
-            raw_mask = mask.copy()
-    
-            mask = cv.morphologyEx(mask, cv.MORPH_CLOSE, kernel)
-            after_close = mask.copy()
-    
-            mask = cv.morphologyEx(mask, cv.MORPH_OPEN, kernel)
-            after_open = mask.copy()
-    
-            mask = cv.morphologyEx(mask, cv.MORPH_ERODE, kernel)
-            final_mask = mask.copy()
-
-    plt.figure(figsize=(15, 5))
-
-    plt.subplot(1, 4, 1)
-    plt.imshow(raw_mask, cmap="gray")
-    plt.title("Raw Adaptive")
-
-    plt.subplot(1, 4, 2)
-    plt.imshow(after_close, cmap="gray")
-    plt.title("After Closing")
-
-    plt.subplot(1, 4, 3)
-    plt.imshow(after_open, cmap="gray")
-    plt.title("After Opening")
-
-    plt.subplot(1, 4, 4)
-    plt.imshow(final_mask, cmap="gray")
-    plt.title("Final Mask")
-    plt.savefig("/home/pc/Documents/computer vision/trasholding/plot/plot-piplineB.png")
-    plt.show()
-
     plt.figure(figsize=(12, 4))
 
     plt.subplot(1, 3, 1)
