@@ -156,7 +156,10 @@ for index, (img, mask) in enumerate(zip(val_img, val_mask)):
     num_labels,labels,stats,centroids=connected_componenet(thresh)
     print("Number of components:",num_labels-1)
 
+    plt.figure(figsize=(6,6))
     plt.imshow(labels,cmap="nipy_spectral")
+    plt.title(f"connected components A {original_index +1}")
+    plt.axis("off")
     plt.savefig(f"/home/pc/Documents/computer vision/trasholding/plot/piplineA/component/componentA_plot{original_index+1}.png")
     plt.close()
 
@@ -196,7 +199,10 @@ for index, (img, mask) in enumerate(zip(val_img, val_mask)):
     num_labels,labels,stats,centroids=connected_componenet(thresh)
     print("Number of components:",num_labels-1)
 
+    plt.figure(figsize=(6,6))
     plt.imshow(labels,cmap="nipy_spectral")
+    plt.title(f"connected components B {original_index +1}")
+    plt.axis("off")
     plt.savefig(f"/home/pc/Documents/computer vision/trasholding/plot/piplineB/component/componentB_plot{original_index+1}.png")
     plt.close()
 
@@ -237,7 +243,10 @@ for index, (img, mask) in enumerate(zip(val_img, val_mask)):
     num_labels,labels,stats,centroids=connected_componenet(thresh)
     print("Number of components:",num_labels-1)
 
+    plt.figure(figsize=(6,6))
     plt.imshow(labels,cmap="nipy_spectral")
+    plt.title(f"connected components C {original_index +1}")
+    plt.axis("off")
     plt.savefig(f"/home/pc/Documents/computer vision/trasholding/plot/piplineC/component/componentC_plot{original_index+1}.png")
     plt.close()
 
