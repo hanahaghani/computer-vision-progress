@@ -156,6 +156,7 @@ for index, (img, mask) in enumerate(zip(val_img, val_mask)):
         f"Image {original_index + 1} | "
         f"Polarity: {polarity} | IoU: {iou:.4f}"
     )
+    
     plt.figure(figsize=(12, 4))
 
     plt.subplot(1, 3, 1)

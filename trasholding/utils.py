@@ -30,7 +30,7 @@ def piplineA(img,polarity,savepath="/home/pc/Documents/computer vision/trasholdi
 
 def piplineB(img,polarity):
     if polarity=="bright":
-            threshold_type=cv.THRESH_BINARY
+            threshold_type=cv.THRESH_BINARY_INV
     elif polarity=="dark":
         threshold_type=cv.THRESH_BINARY_INV
     else:
@@ -40,11 +40,13 @@ def piplineB(img,polarity):
         img,255,
         cv.ADAPTIVE_THRESH_GAUSSIAN_C,threshold_type,21,5
     )
-    kernel=cv.getStructuringElement(cv.MORPH_RECT,(3,3))
+    kernel=cv.getStructuringElement(cv.MORPH_RECT,(5,5))
+    mask=cv.morphologyEx(mask,cv.MORPH_CLOSE,kernel)
     mask=cv.morphologyEx(mask,cv.MORPH_OPEN,kernel)
+    mask=cv.morphologyEx(mask,cv.MORPH_ERODE,kernel)
     contour,hierarchy=cv.findContours(mask,cv.RETR_EXTERNAL,cv.CHAIN_APPROX_SIMPLE)
-    #mask=np.zeros_like(mask)
-    #cv.drawContours(mask,contour,-1,255,thickness=cv.FILLED)
+    mask=np.zeros_like(mask)
+    cv.drawContours(mask,contour,-1,255,thickness=cv.FILLED)
     return mask
 
 def piplineC(img,polarity):
