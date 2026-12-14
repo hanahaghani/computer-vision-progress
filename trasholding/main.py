@@ -156,15 +156,10 @@ for index, (img, mask) in enumerate(zip(val_img, val_mask)):
     num_labels,labels,stats,centroids=connected_componenet(thresh)
     print("Number of components:",num_labels-1)
 
-    print(labels)
-
     plt.imshow(labels,cmap="nipy_spectral")
     plt.savefig(f"/home/pc/Documents/computer vision/trasholding/plot/piplineA/component/componentA_plot{original_index+1}.png")
     plt.show()
-
-    print(stats)
-  
-    print(centroids)       
+    plt.close()
 
     print(
         f"Image {original_index + 1} | "
@@ -202,15 +197,10 @@ for index, (img, mask) in enumerate(zip(val_img, val_mask)):
     num_labels,labels,stats,centroids=connected_componenet(thresh)
     print("Number of components:",num_labels-1)
 
-    print(labels)
-
     plt.imshow(labels,cmap="nipy_spectral")
     plt.savefig(f"/home/pc/Documents/computer vision/trasholding/plot/piplineB/component/componentB_plot{original_index+1}.png")
     plt.show()
-
-    print(stats)
-
-    print(centroids)
+    plt.close()
 
     print(
         f"Image {original_index + 1} | "
@@ -249,15 +239,10 @@ for index, (img, mask) in enumerate(zip(val_img, val_mask)):
     num_labels,labels,stats,centroids=connected_componenet(thresh)
     print("Number of components:",num_labels-1)
 
-    print(labels)
-
     plt.imshow(labels,cmap="nipy_spectral")
     plt.savefig(f"/home/pc/Documents/computer vision/trasholding/plot/piplineC/component/componentC_plot{original_index+1}.png")
     plt.show()
-
-    print(stats)
-
-    print(centroids)
+    plt.close()
 
     print(
         f"Image {original_index + 1} | "
@@ -298,5 +283,6 @@ plt.title("Mean IOU Comparison")
 plt.ylim(0,0.6)
 plt.savefig("/home/pc/Documents/computer vision/trasholding/plot/iou_comparison_plot.png")
 plt.show()
+plt.close()
 
 
