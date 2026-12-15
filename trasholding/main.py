@@ -1,7 +1,7 @@
 import cv2 as cv
 import numpy as np
 import matplotlib.pyplot as plt
-from utils import  piplineA,piplineB,piplineC,calculate_iou,connected_componenet,find_best_fixed_threshold,draw_components
+from utils import  piplineA,piplineB,piplineC,calculate_iou,connected_componenet,find_best_fixed_threshold,draw_components,extract_rois
 
 rng=np.random.default_rng(42)
 for i in range(50):
@@ -211,6 +211,15 @@ for pipeline in pipelines:
             num_labels, labels, stats, centroids = (
                 connected_componenet(thresh)
             )
+
+
+            original_img = imgs[original_index]
+
+            roi_path = (
+                f"/home/pc/Documents/computer vision/trasholding/plot/pipline{pipeline}/ROI"
+            )
+
+            extract_rois(original_img, stats, roi_path)
 
             component_img, component_count = draw_components(
                 img,num_labels,labels,stats,centroids

@@ -138,3 +138,10 @@ def calculate_iou(output,ground_truth):
 def connected_componenet(mask):
     num_labels,labels,stats,centroids=cv.connectedComponentsWithStats(mask,connectivity=8)
     return num_labels,labels,stats,centroids
+
+def extract_rois(img,stats,output):
+    for i in range(1,len(stats)):
+        x,y,w,h,area=stats[i]
+        roi=img[y:y+h , x:x+w]
+        filename=f"{output}/ROI_{i}.png"
+        cv.imwrite(filename,roi)
