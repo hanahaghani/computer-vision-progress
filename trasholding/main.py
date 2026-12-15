@@ -45,7 +45,7 @@ for i in range(50):
 
         shadow = cv.GaussianBlur(shadow, (51, 51), 0)
 
-        alfa=0.19
+        alfa=0.1
         image=image.astype(np.float32)
         image -= shadow*alfa*background_value
 
@@ -115,6 +115,7 @@ val_mask = []
 val_indices = []
 test_img = []
 test_mask = []
+test_indices = []
 for i in range(5):
     start = i * 10
 
@@ -124,7 +125,7 @@ for i in range(5):
 
     test_img.extend(blur_img[start+6:start+10])
     test_mask.extend(masks[start+6:start+10])
-    test_indices = range(start+6, start+10)
+    test_indices.extend(range(start, start+6))
 
 print(len(val_img), len(val_mask), len(val_indices))
 print(val_indices)
@@ -157,7 +158,6 @@ for index, (img, mask) in enumerate(zip(val_img, val_mask)):
     iouA.append(iou)
 
     num_labels,labels,stats,centroids=connected_componenet(thresh)
-    print("Number of components:",num_labels-1)
 
     plt.figure(figsize=(6,6))
     plt.imshow(labels,cmap="nipy_spectral")
@@ -167,9 +167,12 @@ for index, (img, mask) in enumerate(zip(val_img, val_mask)):
     plt.close()
 
     print(
-        f"Image {original_index + 1} | "
-        f"Polarity: {polarity}"
-    )
+        f"Image: {original_index + 1} |"
+        f" Polarity: {polarity} | "
+        f"Positive strength: {pos:.2f} |"
+        f" Negative strength: {neg:.2f}"
+        )
+    
     plt.figure(figsize=(12, 4))
 
     plt.subplot(1, 3, 1)
@@ -200,7 +203,6 @@ for index, (img, mask) in enumerate(zip(val_img, val_mask)):
     iouB.append(iou)
 
     num_labels,labels,stats,centroids=connected_componenet(thresh)
-    print("Number of components:",num_labels-1)
 
     plt.figure(figsize=(6,6))
     plt.imshow(labels,cmap="nipy_spectral")
@@ -210,9 +212,12 @@ for index, (img, mask) in enumerate(zip(val_img, val_mask)):
     plt.close()
 
     print(
-        f"Image {original_index + 1} | "
-        f"Polarity: {polarity} "
-    )
+        f"Image: {original_index + 1} |"
+        f" Polarity: {polarity} | "
+        f"Positive strength: {pos:.2f} |"
+        f" Negative strength: {neg:.2f}"
+        )
+       
     plt.figure(figsize=(12, 4))
 
     plt.subplot(1, 3, 1)
@@ -244,7 +249,6 @@ for index, (img, mask) in enumerate(zip(val_img, val_mask)):
     iouC.append(iou)
 
     num_labels,labels,stats,centroids=connected_componenet(thresh)
-    print("Number of components:",num_labels-1)
 
     plt.figure(figsize=(6,6))
     plt.imshow(labels,cmap="nipy_spectral")
@@ -254,9 +258,12 @@ for index, (img, mask) in enumerate(zip(val_img, val_mask)):
     plt.close()
 
     print(
-        f"Image {original_index + 1} | "
-        f"Polarity: {polarity} "
-    )
+        f"Image: {original_index + 1} |"
+        f" Polarity: {polarity} | "
+        f"Positive strength: {pos:.2f} |"
+        f" Negative strength: {neg:.2f}"
+        )
+       
 
     plt.figure(figsize=(12, 4))
 
