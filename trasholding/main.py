@@ -185,7 +185,7 @@ for pipeline in pipelines:
             original_index = val_indices[index]
 
             if pipeline == "A":
-                path=(f"/home/pc/Documents/computer vision/trasholding/plot/piplineA/hist_plot/{polarity}_plot_hist{original_index}.png")
+                path=(f"/home/pc/Documents/computer vision/trasholding/plot/piplineA/hist_plot/{polarity}_plot_hist{original_index+1}.png")
                 thresh = piplineA(img,polarity,path)
 
             elif pipeline == "B":
@@ -276,6 +276,50 @@ for pipeline in pipelines:
             f"Mean IoU: {mean_iou:.4f}"
         )
 
+
+test_results = {}
+
+for pipeline in pipelines:
+
+    for polarity in polarities:
+
+        test_ious = []
+
+        print(f"\nTEST | Pipeline {pipeline} | {polarity}")
+
+        for img, mask in zip(test_img, test_mask):
+
+            if pipeline == "A":
+                path=(f"/home/pc/Documents/computer vision/trasholding/plot/piplineA/hist_plot/test_{polarity}_plot_hist{original_index+1}.png")
+                thresh = piplineA(img, polarity, path)
+
+            elif pipeline == "B":
+
+                thresh = piplineB(
+                    img, polarity,ADAPTIVE_BLOCK_SIZE,ADAPTIVE_C
+                )
+
+            else:
+
+                selected_threshold = (
+                    best_bright if polarity == "bright"
+                    else best_dark
+                )
+
+                thresh = piplineC(
+                    img, polarity, selected_threshold
+                )
+
+            iou = calculate_iou(thresh, mask)
+            test_ious.append(iou)
+
+        mean_iou = np.mean(test_ious)
+
+        test_results[(pipeline, polarity)] = mean_iou
+
+        print(f"Test Mean IoU: {mean_iou:.4f}")
+
+
 labels = [
     f"{pipeline}-{polarity}"
     for pipeline in pipelines
@@ -300,3 +344,17 @@ plt.savefig(
 )
 
 plt.close()
+
+print("\nFINAL RESULTS")
+
+for pipeline in pipelines:
+    for polarity in polarities:
+
+        val_score = all_results[(pipeline, polarity)]
+        test_score = test_results[(pipeline, polarity)]
+
+        print(
+            f"{pipeline} | {polarity} | "
+            f"Validation: {val_score:.4f} | "
+            f"Test: {test_score:.4f}"
+        )
