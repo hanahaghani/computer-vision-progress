@@ -139,9 +139,9 @@ def connected_componenet(mask):
     num_labels,labels,stats,centroids=cv.connectedComponentsWithStats(mask,connectivity=8)
     return num_labels,labels,stats,centroids
 
-def extract_rois(img,stats,output):
+def extract_rois(img,stats,output,image_number,polarity):
     for i in range(1,len(stats)):
         x,y,w,h,area=stats[i]
         roi=img[y:y+h , x:x+w]
-        filename=f"{output}/ROI_{i}.png"
+        filename=f"{output}/{polarity}_img_{image_number}_ROI_{i}.png"
         cv.imwrite(filename,roi)

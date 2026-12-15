@@ -219,7 +219,7 @@ for pipeline in pipelines:
                 f"/home/pc/Documents/computer vision/trasholding/plot/pipline{pipeline}/ROI"
             )
 
-            extract_rois(original_img, stats, roi_path)
+            extract_rois(original_img, stats, roi_path,original_index,polarity)
 
             component_img, component_count = draw_components(
                 img,num_labels,labels,stats,centroids
