@@ -282,42 +282,44 @@ test_results = {}
 for pipeline in pipelines:
 
     for polarity in polarities:
+        for index, (img, mask) in enumerate(zip(test_img, test_mask)):
 
-        test_ious = []
+            original_index = test_indices[index]
+            test_ious = []
 
-        print(f"\nTEST | Pipeline {pipeline} | {polarity}")
+            print(f"\nTEST | Pipeline {pipeline} | {polarity}")
 
-        for img, mask in zip(test_img, test_mask):
+            for img, mask in zip(test_img, test_mask):
 
-            if pipeline == "A":
-                path=(f"/home/pc/Documents/computer vision/trasholding/plot/piplineA/hist_plot/test_{polarity}_plot_hist{original_index+1}.png")
-                thresh = piplineA(img, polarity, path)
+                if pipeline == "A":
+                    path=(f"/home/pc/Documents/computer vision/trasholding/plot/piplineA/hist_plot/test_{polarity}_plot_hist{original_index+1}.png")
+                    thresh = piplineA(img, polarity, path)
 
-            elif pipeline == "B":
+                elif pipeline == "B":
 
-                thresh = piplineB(
-                    img, polarity,ADAPTIVE_BLOCK_SIZE,ADAPTIVE_C
-                )
+                    thresh = piplineB(
+                        img, polarity,ADAPTIVE_BLOCK_SIZE,ADAPTIVE_C
+                        )
 
-            else:
+                else:
 
-                selected_threshold = (
-                    best_bright if polarity == "bright"
-                    else best_dark
-                )
+                    selected_threshold = (
+                        best_bright if polarity == "bright"
+                        else best_dark
+                    )
 
-                thresh = piplineC(
-                    img, polarity, selected_threshold
-                )
+                    thresh = piplineC(
+                        img, polarity, selected_threshold
+                    )
 
-            iou = calculate_iou(thresh, mask)
-            test_ious.append(iou)
+                iou = calculate_iou(thresh, mask)
+                test_ious.append(iou)
 
-        mean_iou = np.mean(test_ious)
+            mean_iou = np.mean(test_ious)
 
-        test_results[(pipeline, polarity)] = mean_iou
+            test_results[(pipeline, polarity)] = mean_iou
 
-        print(f"Test Mean IoU: {mean_iou:.4f}")
+            print(f"Test Mean IoU: {mean_iou:.4f}")
 
 
 labels = [
