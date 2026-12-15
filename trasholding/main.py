@@ -23,7 +23,7 @@ for i in range(50):
     else:
         object_value = 50
 
-    background_value = 120
+    background_value = 150
 
     image = np.where(
         mask == 255,object_value,background_value
@@ -40,12 +40,14 @@ for i in range(50):
     if 20 <= i < 50:
 
         shadow = np.zeros((256, 256), dtype=np.float32)
-
-        #cv.circle(shadow, (130, 120), 50, 50, -1)
+        x, y = rng.integers(40, 210, 2)
+        cv.circle(shadow, (x,y), 50, 1, -1)
 
         shadow = cv.GaussianBlur(shadow, (51, 51), 0)
 
-        image -= shadow
+        alfa=0.19
+        image=image.astype(np.float32)
+        image -= shadow*alfa*background_value
 
     noise = rng.normal(0, 8, (256, 256))
     image += noise

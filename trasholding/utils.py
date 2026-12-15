@@ -60,6 +60,12 @@ def piplineC(img,polarity):
     else:
         raise ValueError("polarity must be 'bright' or 'dark'")
     _,mask=cv.threshold(img,120,255,threshold_type)
+
+    kernel=cv.getStructuringElement(cv.MORPH_CROSS,(3,3))
+    mask=cv.morphologyEx(mask,cv.MORPH_OPEN,kernel)
+    mask=cv.morphologyEx(mask,cv.MORPH_CLOSE,kernel)
+    mask=cv.morphologyEx(mask,cv.MORPH_ERODE,kernel)
+        
     return mask
     
 def get_polarity(index):
