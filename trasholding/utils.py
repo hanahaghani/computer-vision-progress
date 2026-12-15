@@ -67,12 +67,17 @@ def piplineC(img,polarity):
     mask=cv.morphologyEx(mask,cv.MORPH_ERODE,kernel)
         
     return mask
-    
-def get_polarity(index):
-    if index% 2 == 0:
-        return "bright"
-    else:
-        return "dark"
+def analyze_contrast(img, gt_mask):
+
+    object_pixels = img[gt_mask == 255]
+    background_pixels = img[gt_mask == 0]
+
+    object_mean = np.mean(object_pixels)
+    background_mean = np.mean(background_pixels)
+
+    contrast = object_mean - background_mean
+
+    return object_mean, background_mean, contrast
 
 def calculate_iou(output,ground_truth):
     intersection=np.logical_and(

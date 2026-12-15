@@ -1,7 +1,7 @@
 import cv2 as cv
 import numpy as np
 import matplotlib.pyplot as plt
-from utils import piplineA,piplineB,piplineC,calculate_iou,get_polarity,connected_componenet
+from utils import piplineA,piplineB,piplineC,calculate_iou,connected_componenet ,analyze_contrast
 
 rng=np.random.default_rng(42)
 for i in range(50):
@@ -148,7 +148,9 @@ iouA=[]
 for index, (img, mask) in enumerate(zip(val_img, val_mask)):
 
     original_index = val_indices[index]
-    polarity = get_polarity(original_index)
+    object_mean, background_mean, contrast = analyze_contrast(img, mask)
+
+    polarity="bright" if contrast >0 else "dark"
 
     thresh = piplineA(img, polarity)
 
@@ -191,7 +193,9 @@ iouB=[]
 for index, (img, mask) in enumerate(zip(val_img, val_mask)):
     original_index = val_indices[index]
 
-    polarity = get_polarity(original_index)
+    object_mean, background_mean, contrast = analyze_contrast(img, mask)
+
+    polarity="bright" if contrast >0 else "dark"
 
     thresh = piplineB(img, polarity)
 
@@ -235,7 +239,9 @@ for index, (img, mask) in enumerate(zip(val_img, val_mask)):
 
     original_index = val_indices[index]
 
-    polarity = get_polarity(original_index)
+    object_mean, background_mean, contrast = analyze_contrast(img, mask)
+
+    polarity="bright" if contrast >0 else "dark"
 
     thresh = piplineC(img, polarity)
 
