@@ -1,7 +1,7 @@
 import cv2 as cv
 import numpy as np
 import matplotlib.pyplot as plt
-from utils import piplineA,piplineB,piplineC,calculate_iou,connected_componenet,estimate_polarity
+from utils import  piplineA,piplineB,piplineC,calculate_iou,connected_componenet,estimate_polarity,find_best_fixed_threshold,draw_components
 
 rng=np.random.default_rng(42)
 for i in range(50):
@@ -144,160 +144,150 @@ plt.axis("off")
 plt.savefig("/home/pc/Documents/computer vision/trasholding/plot/plot1.png")
 plt.close()
 
-print("pipline A :")
-iouA=[]
-for index, (img, mask) in enumerate(zip(val_img, val_mask)):
+#---------
+ADAPTIVE_BLOCK_SIZE = 21
+ADAPTIVE_C = 5
 
-    original_index = val_indices[index]
+print("\nAdaptive Threshold Parameters")
+print("Block Size:", ADAPTIVE_BLOCK_SIZE)
+print("C:", ADAPTIVE_C)
 
-    polarity, pos, neg = estimate_polarity(img)
+best_bright, bright_results = find_best_fixed_threshold(
+    val_img, val_mask, "bright"
+)
 
-    thresh = piplineA(img, polarity)
+best_dark, dark_results = find_best_fixed_threshold(
+    val_img, val_mask, "dark"
+)
 
-    iou = calculate_iou(thresh, mask)
-    iouA.append(iou)
+print("\nFixed Threshold Optimization")
+print("Best Bright Threshold:", best_bright)
+print("Best Bright IoU:", bright_results[best_bright])
 
-    num_labels,labels,stats,centroids=connected_componenet(thresh)
+print("Best Dark Threshold:", best_dark)
+print("Best Dark IoU:", dark_results[best_dark])
 
-    plt.figure(figsize=(6,6))
-    plt.imshow(labels,cmap="nipy_spectral")
-    plt.title(f"connected components A {original_index +1}")
-    plt.axis("off")
-    plt.savefig(f"/home/pc/Documents/computer vision/trasholding/plot/piplineA/component/componentA_plot{original_index+1}.png")
-    plt.close()
+pipelines = ["A", "B", "C"]
+polarities = ["bright", "dark"]
 
-    print(
-        f"Image: {original_index + 1}   |"
-        f" Polarity: {polarity} | "
-        f"Positive strength: {pos:.2f} |"
-        f" Negative strength: {neg:.2f}"
+all_results = {}
+
+for pipeline in pipelines:
+
+    for polarity in polarities:
+
+        ious = []
+
+        print(f"\nPipeline {pipeline} | Polarity: {polarity}")
+
+        for index, (img, mask) in enumerate(zip(val_img, val_mask)):
+
+            original_index = val_indices[index]
+
+            if pipeline == "A":
+
+                thresh = piplineA(img,polarity)
+
+            elif pipeline == "B":
+
+                thresh = piplineB(
+                    img,polarity,ADAPTIVE_BLOCK_SIZE,ADAPTIVE_C
+                )
+
+            else:
+
+                selected_threshold = (
+                    best_bright if polarity == "bright"
+                    else best_dark
+                )
+
+                thresh = piplineC(
+                    img,polarity,selected_threshold
+                )
+
+            iou = calculate_iou(thresh, mask)
+            ious.append(iou)
+
+            num_labels, labels, stats, centroids = (
+                connected_componenet(thresh)
+            )
+
+            component_img, component_count = draw_components(
+                img,num_labels,labels,stats,centroids
+            )
+
+            plt.figure(figsize=(6, 6))
+            plt.imshow(cv.cvtColor(
+                component_img, cv.COLOR_BGR2RGB
+            ))
+            plt.title(
+                f"Pipeline {pipeline} - {polarity} - Components"
+            )
+            plt.axis("off")
+
+            plt.savefig(
+                f"/home/pc/Documents/computer vision/trasholding/plot/pipline{pipeline}/component/{polarity}_{original_index+1}.png"
+            )
+            plt.close()
+
+            print(
+                f"Image: {original_index+1} | "
+                f"IoU: {iou:.4f} | "
+                f"Components: {component_count}"
+            )
+
+            plt.figure(figsize=(12, 4))
+
+            plt.subplot(1, 3, 1)
+            plt.imshow(img, cmap="gray")
+            plt.title("Original Image")
+            plt.axis("off")
+
+            plt.subplot(1, 3, 2)
+            plt.imshow(thresh, cmap="gray")
+            plt.title(f"Pipeline {pipeline} - {polarity}")
+            plt.axis("off")
+
+            plt.subplot(1, 3, 3)
+            plt.imshow(mask, cmap="gray")
+            plt.title("Ground Truth")
+            plt.axis("off")
+
+            plt.savefig(
+                f"/home/pc/Documents/computer vision/trasholding/plot/pipline{pipeline}/{polarity}_{original_index+1}.png"
+            )
+            plt.close()
+
+        mean_iou = np.mean(ious)
+
+        all_results[(pipeline, polarity)] = mean_iou
+
+        print(
+            f"Pipeline {pipeline} | {polarity} | "
+            f"Mean IoU: {mean_iou:.4f}"
         )
-    
-    plt.figure(figsize=(12, 4))
 
-    plt.subplot(1, 3, 1)
-    plt.imshow(img, cmap="gray")
-    plt.title("Original Image")
+labels = [
+    f"{pipeline}-{polarity}"
+    for pipeline in pipelines
+    for polarity in polarities
+]
 
-    plt.subplot(1, 3, 2)
-    plt.imshow(thresh, cmap="gray")
-    plt.title(f"Pipeline A ")
+values = [
+    all_results[(pipeline, polarity)]
+    for pipeline in pipelines
+    for polarity in polarities
+]
 
-    plt.subplot(1, 3, 3)
-    plt.imshow(mask, cmap="gray")
-    plt.title("Ground Truth")
+plt.figure(figsize=(10, 5))
+plt.bar(labels, values)
 
-    plt.savefig(f"/home/pc/Documents/computer vision/trasholding/plot/piplineA/tresh_binery{original_index + 1}.png")
-    plt.close()
+plt.ylabel("Mean IoU")
+plt.title("Pipeline and Polarity Comparison")
+plt.ylim(0, 1)
 
-print("pipline B :")
-iouB=[]
-for index, (img, mask) in enumerate(zip(val_img, val_mask)):
-    original_index = val_indices[index]
+plt.savefig(
+    "/home/pc/Documents/computer vision/trasholding/plot/iou_comparison_plot.png"
+)
 
-    polarity, pos, neg = estimate_polarity(img)
-
-    thresh = piplineB(img, polarity)
-
-    iou = calculate_iou(thresh, mask)
-    iouB.append(iou)
-
-    num_labels,labels,stats,centroids=connected_componenet(thresh)
-
-    plt.figure(figsize=(6,6))
-    plt.imshow(labels,cmap="nipy_spectral")
-    plt.title(f"connected components B {original_index +1}")
-    plt.axis("off")
-    plt.savefig(f"/home/pc/Documents/computer vision/trasholding/plot/piplineB/component/componentB_plot{original_index+1}.png")
-    plt.close()
-
-    print(
-        f"Image: {original_index + 1}   |"
-        f" Polarity: {polarity} | "
-        f"Positive strength: {pos:.2f} |"
-        f" Negative strength: {neg:.2f}"
-        )
-       
-    plt.figure(figsize=(12, 4))
-
-    plt.subplot(1, 3, 1)
-    plt.imshow(img, cmap="gray")
-    plt.title("Original Image")
-
-    plt.subplot(1, 3, 2)
-    plt.imshow(thresh, cmap="gray")
-    plt.title(f"Pipeline B ")
-
-    plt.subplot(1, 3, 3)
-    plt.imshow(mask, cmap="gray")
-    plt.title("Ground Truth")
-
-    plt.savefig(f"/home/pc/Documents/computer vision/trasholding/plot/piplineB/tresh_binery{original_index + 1}.png")
-    plt.close()
-
-print("Pipeline C:")
-iouC=[]
-for index, (img, mask) in enumerate(zip(val_img, val_mask)):
-
-    original_index = val_indices[index]
-
-    polarity, pos, neg = estimate_polarity(img)
-
-    thresh = piplineC(img, polarity)
-
-    iou = calculate_iou(thresh, mask)
-    iouC.append(iou)
-
-    num_labels,labels,stats,centroids=connected_componenet(thresh)
-
-    plt.figure(figsize=(6,6))
-    plt.imshow(labels,cmap="nipy_spectral")
-    plt.title(f"connected components C {original_index +1}")
-    plt.axis("off")
-    plt.savefig(f"/home/pc/Documents/computer vision/trasholding/plot/piplineC/component/componentC_plot{original_index+1}.png")
-    plt.close()
-
-    print(
-        f"Image: {original_index + 1}   |"
-        f" Polarity: {polarity} | "
-        f"Positive strength: {pos:.2f} |"
-        f" Negative strength: {neg:.2f}"
-        )
-       
-
-    plt.figure(figsize=(12, 4))
-
-    plt.subplot(1, 3, 1)
-    plt.imshow(img, cmap="gray")
-    plt.title("Original Image")
-
-    plt.subplot(1, 3, 2)
-    plt.imshow(thresh, cmap="gray")
-    plt.title(f"Pipeline C - {polarity}")
-
-    plt.subplot(1, 3, 3)
-    plt.imshow(mask, cmap="gray")
-    plt.title("Ground Truth")
-
-    plt.savefig(f"/home/pc/Documents/computer vision/trasholding/plot/piplineC/tresh_binery{original_index + 1}.png")
-    plt.close()
-
-mean_A = np.mean(iouA)
-mean_B = np.mean(iouB)
-mean_C = np.mean(iouC)
-
-print("Pipeline A:", mean_A)
-print("Pipeline B:", mean_B)
-print("Pipeline C:", mean_C)
-
-piplines=["piplineA","piplineB","piplineC"]
-mean_ious=[mean_A,mean_B,mean_C]
-plt.figure(figsize=(8,5))
-plt.bar(piplines,mean_ious,color="red")
-plt.ylabel("Mean IOU")
-plt.title("Mean IOU Comparison")
-plt.ylim(0,1)
-plt.savefig("/home/pc/Documents/computer vision/trasholding/plot/iou_comparison_plot.png")
 plt.close()
-
-
