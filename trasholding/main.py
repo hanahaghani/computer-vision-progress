@@ -185,7 +185,7 @@ for pipeline in pipelines:
             original_index = val_indices[index]
 
             if pipeline == "A":
-                path=(f"/home/pc/Documents/computer vision/trasholding/plot/piplineA/hist_plot/plot_hist{original_index}.png")
+                path=(f"/home/pc/Documents/computer vision/trasholding/plot/piplineA/hist_plot/{polarity}_plot_hist{original_index}.png")
                 thresh = piplineA(img,polarity,path)
 
             elif pipeline == "B":
