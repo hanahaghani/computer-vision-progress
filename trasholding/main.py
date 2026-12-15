@@ -289,19 +289,19 @@ for pipeline in pipelines:
 
             print(f"\nTEST | Pipeline {pipeline} | {polarity}")
 
-            for img, mask in zip(test_img, test_mask):
+            
 
-                if pipeline == "A":
+            if pipeline == "A":
                     path=(f"/home/pc/Documents/computer vision/trasholding/plot/piplineA/hist_plot/test_{polarity}_plot_hist{original_index+1}.png")
                     thresh = piplineA(img, polarity, path)
 
-                elif pipeline == "B":
+            elif pipeline == "B":
 
                     thresh = piplineB(
                         img, polarity,ADAPTIVE_BLOCK_SIZE,ADAPTIVE_C
                         )
 
-                else:
+            else:
 
                     selected_threshold = (
                         best_bright if polarity == "bright"
@@ -312,8 +312,8 @@ for pipeline in pipelines:
                         img, polarity, selected_threshold
                     )
 
-                iou = calculate_iou(thresh, mask)
-                test_ious.append(iou)
+            iou = calculate_iou(thresh, mask)
+            test_ious.append(iou)
 
             mean_iou = np.mean(test_ious)
 
