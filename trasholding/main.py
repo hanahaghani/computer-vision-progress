@@ -125,7 +125,7 @@ for i in range(5):
 
     test_img.extend(blur_img[start+6:start+10])
     test_mask.extend(masks[start+6:start+10])
-    test_indices.extend(range(start, start+6))
+    test_indices.extend(range(start+6,start+10))
 
 print(len(val_img), len(val_mask), len(val_indices))
 print(val_indices)
@@ -167,7 +167,7 @@ for index, (img, mask) in enumerate(zip(val_img, val_mask)):
     plt.close()
 
     print(
-        f"Image: {original_index + 1} |"
+        f"Image: {original_index + 1}   |"
         f" Polarity: {polarity} | "
         f"Positive strength: {pos:.2f} |"
         f" Negative strength: {neg:.2f}"
@@ -212,7 +212,7 @@ for index, (img, mask) in enumerate(zip(val_img, val_mask)):
     plt.close()
 
     print(
-        f"Image: {original_index + 1} |"
+        f"Image: {original_index + 1}   |"
         f" Polarity: {polarity} | "
         f"Positive strength: {pos:.2f} |"
         f" Negative strength: {neg:.2f}"
@@ -258,7 +258,7 @@ for index, (img, mask) in enumerate(zip(val_img, val_mask)):
     plt.close()
 
     print(
-        f"Image: {original_index + 1} |"
+        f"Image: {original_index + 1}   |"
         f" Polarity: {polarity} | "
         f"Positive strength: {pos:.2f} |"
         f" Negative strength: {neg:.2f}"
