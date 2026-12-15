@@ -2,7 +2,7 @@ import cv2 as cv
 import numpy as np
 import matplotlib.pyplot as plt
 
-def piplineA(img,polarity,savepath="/home/pc/Documents/computer vision/trasholding/plot/plot_hist.png"):
+def piplineA(img,polarity,savepath):
     if polarity=="bright":
             threshold_type=cv.THRESH_BINARY+ cv.THRESH_OTSU
     elif polarity=="dark":
