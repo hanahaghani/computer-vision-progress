@@ -1,7 +1,7 @@
 import cv2 as cv
 import numpy as np
 import matplotlib.pyplot as plt
-from utils import  piplineA,piplineB,piplineC,calculate_iou,connected_componenet,estimate_polarity,find_best_fixed_threshold,draw_components
+from utils import  piplineA,piplineB,piplineC,calculate_iou,connected_componenet,find_best_fixed_threshold,draw_components
 
 rng=np.random.default_rng(42)
 for i in range(50):
@@ -23,7 +23,7 @@ for i in range(50):
     else:
         object_value = 50
 
-    background_value = 150
+    background_value = 120
 
     image = np.where(
         mask == 255,object_value,background_value

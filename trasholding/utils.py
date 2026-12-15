@@ -19,7 +19,7 @@ def piplineA(img,polarity,savepath="/home/pc/Documents/computer vision/trasholdi
     plt.xlabel("Pixel Intensity")
     plt.ylabel("Num op pixle")
     plt.savefig(savepath)
-    plt.show()
+    plt.close()
 
 
     kernel=cv.getStructuringElement(cv.MORPH_ELLIPSE,(3,3))
@@ -120,28 +120,6 @@ def draw_components(img, num_labels, labels, stats, centroids):
         )
 
     return output, component_count
-
-def estimate_polarity(img):
-
-    background = cv.GaussianBlur(img, (101, 101), 0)
-
-    img_float = img.astype(np.float32)
-    background_float = background.astype(np.float32)
-
-    difference = img_float - background_float
-
-    positive = difference[difference > 0]
-    negative = -difference[difference < 0]
-
-    positive_strength = np.percentile(positive, 99)
-    negative_strength = np.percentile(negative, 99)
-
-    if positive_strength > negative_strength:
-        polarity = "bright"
-    else:
-        polarity = "dark"
-
-    return polarity, positive_strength, negative_strength
 
 def calculate_iou(output,ground_truth):
     intersection=np.logical_and(
