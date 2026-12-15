@@ -41,7 +41,7 @@ for i in range(50):
 
         shadow = np.zeros((256, 256), dtype=np.float32)
 
-        cv.circle(shadow, (130, 120), 50, 50, -1)
+        #cv.circle(shadow, (130, 120), 50, 50, -1)
 
         shadow = cv.GaussianBlur(shadow, (51, 51), 0)
 
@@ -286,7 +286,7 @@ plt.figure(figsize=(8,5))
 plt.bar(piplines,mean_ious,color="red")
 plt.ylabel("Mean IOU")
 plt.title("Mean IOU Comparison")
-plt.ylim(0,0.6)
+plt.ylim(0,1)
 plt.savefig("/home/pc/Documents/computer vision/trasholding/plot/iou_comparison_plot.png")
 plt.close()
 
