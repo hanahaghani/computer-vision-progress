@@ -2,8 +2,6 @@ import cv2 as cv
 import numpy as np
 import matplotlib.pyplot as plt
 
-from skimage import data
-
 img=np.zeros((256,256),dtype=np.uint8)
 cv.circle(img,(65,65),30,255,-1)
 cv.rectangle(img,(130,35),(220,90),255,-1)
@@ -12,7 +10,6 @@ cv.circle(img,(75,180),20,0,-1)
 
 cv.imshow("img",img)
 cv.waitKey()
-
 
 def salt_noise(img,amount=0.01):
     noisy=img.copy()
