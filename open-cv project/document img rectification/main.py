@@ -11,14 +11,13 @@ image_paths = sorted(glob.glob(img_dir + "/*.jpg"))
 
 print("Number of images:", len(image_paths))
 
-image_path = image_paths[2]
-image = cv.imread(image_path)
+image = image_paths[2]
+image = cv.imread(image)
 print("Image shape:", image.shape)
 
-for i in range(len(image_path)):
+for i in range(len(image_paths)):
     image_path = image_paths[i]
     image = cv.imread(image_path)
-
 
     #pipline 1
     docC=document_extraction_canny(image)
